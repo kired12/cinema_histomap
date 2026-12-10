@@ -20,7 +20,7 @@
 
 ## Источники данных
 
-Паспорт данных, команды загрузки — в [отдельном файле](data/info.md)ы
+Паспорт данных, команды загрузки — в [отдельном файле](data/info.md)
 
 - [IMDb Non-Commercial Datasets](https://data.imdb.com/non-commercial-datasets/)
 - [https://data.imdb.com/non-commercial-datasets/#namebasicstsvgz](https://data.imdb.com/non-commercial-datasets/#namebasicstsvgz)
