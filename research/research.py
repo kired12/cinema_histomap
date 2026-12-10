@@ -837,6 +837,11 @@ SHA‑256 входного CSV в проверенном запуске — `{fi
 
 Годы выхода не устанавливают даты съёмок. Посмертный выпуск может быть подлинным экранным релизом, а отсутствие года смерти не устанавливает жизненный статус. Возраст по разности календарных годов приблизителен. IMDb `title.principals` охватывает основные экранные кредиты, поэтому отсутствие записи не подтверждает перерыв в работе. Рейтинги и голоса отражают дату снимка, а 2026 год представлен неполным срезом.
 """
+    existing_info = output / "info.md"
+    if existing_info.is_file():
+        marker, section = "## Содержательное исследование\n", existing_info.read_text(encoding="utf-8")
+        if marker in section:
+            report += "\n" + marker + section.split(marker, 1)[1]
     (draft / "info.md").write_text(report, encoding="utf-8")
     for name in ("selected_actors.csv", "actor_year.csv", "info.md"):
         (draft / name).replace(output / name)
