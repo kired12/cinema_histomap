@@ -55,6 +55,6 @@ CSV содержит одну строку на пару `actor_id` + `movie_id`
 
 ## Ограничения
 
-`title.principals` охватывает основные экранные кредиты. Отсутствие записи не доказывает отсутствие актёра в фильме. Покрытие раннего кино неравномерно, 2026 год представлен неполным снимком. Архивы IMDb и результат обработки хранятся локально. [Условия использования IMDb](https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX)
+`title.principals` охватывает основные экранные кредиты. Отсутствие записи не доказывает отсутствие актёра в фильме. Покрытие раннего кино неравномерно, 2026 год представлен неполным снимком. Архивы IMDb и полный `clean.csv` хранятся вне Git. Для компактных производных файлов действуют условия распространения IMDb. [Условия использования IMDb](https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX)
 
 Information courtesy of IMDb (https://www.imdb.com). Used with permission.
