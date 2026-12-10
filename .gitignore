@@ -1,4 +1,9 @@
 .DS_Store
-.gz
-.tsv
-*.gz
+__pycache__/
+.venv/
+/data/raw/*.tsv
+/data/raw/*.tsv.gz
+/data/raw/.download-*/
+/data/raw/snapshots/
+/data/clean/clean.csv
+/data/clean/.build-*/
