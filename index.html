@@ -24,7 +24,7 @@
 <header class="cover" aria-labelledby="title">
   <div class="masthead">
     <span>1929–2026</span>
-    <a class="mast-game" href="pages/about.html">О проекте <span aria-hidden="true">↗</span></a>
+    <a class="mast-game" href="pages/about.html">О проекте</a>
   </div>
   <figure class="cover-photo cover-photo--left">
     <picture>
@@ -42,7 +42,7 @@
   </figure>
   <div class="cover-copy">
     <h1 id="title"><span>Связаны</span> кино</h1>
-    <p>Четыре фильма соединяют <strong>Джоан Кроуфорд</strong> и <strong>Энн Хэтэуэй</strong>. Между первым и последним — 97 лет.</p>
+    <p>Четыре фильма соединяют <strong>Джоан&nbsp;Кроуфорд</strong> и <strong>Энн&nbsp;Хэтэуэй</strong>. Между первым и последним&nbsp;— 97&nbsp;лет.</p>
     <p class="cover-context">К объявлению номинантов на «Оскар» 21 января 2027 года выясняем, насколько тесен круг актёров, признанных Академией.</p>
   </div>
 </header>
@@ -155,15 +155,20 @@
       <p class="nav-deck">Выберите двух актёров из истории «Оскара». Мы найдём кратчайшую цепочку общих фильмов.</p>
       <div class="chooser" id="chooser">
         <div class="pick" id="pick-start"></div>
-        <div id="route-between" class="route-between"><button type="button" class="swap" id="swap" aria-label="Поменять актёров местами" title="Поменять актёров местами">⇄</button><div id="route-span" hidden></div></div>
+        <div id="route-between" class="route-between">
+          <div class="nav-actions">
+            <div class="nav-switch" id="nav-mode" role="group" aria-label="Порядок выхода фильмов">
+              <button type="button" data-mode="free" aria-pressed="true"><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l-3-3m3 3-3 3M17 17H7l3 3m-3-3 3-3"/><path d="M4 10v4m16-4v4"/></svg><span>Любые годы</span><i aria-hidden="true"></i></button>
+              <button type="button" data-mode="temporal" aria-pressed="false" title="Каждый следующий фильм вышел не раньше предыдущего"><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>По порядку выхода</span><i aria-hidden="true"></i></button>
+            </div>
+            <button type="button" id="find-route" class="find" disabled><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h2l2.5-5 2.5 5h2"/></svg><span>Найти связь</span><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+            <button type="button" id="random-pair" class="quiet" disabled><svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c4.5 0 7.5 12 12 12h3m-4-4 4 4-4 4M3 18h3c1.7 0 3.2-1.6 4.5-4M14 9c1.2-2 2.4-3 4-3h3m-4-4 4 4-4 4"/></svg><span>Случайная пара</span></button>
+          </div>
+        </div>
         <div class="pick" id="pick-target"></div>
       </div>
-      <div class="nav-actions">
-        <div class="switch nav-switch" id="nav-mode" aria-label="Режим поиска: по порядку выхода — каждый следующий фильм вышел не раньше предыдущего"><button type="button" data-mode="free" aria-pressed="true">Любые годы</button><button type="button" data-mode="temporal" aria-pressed="false">По порядку выхода</button></div>
-        <button type="button" id="find-route" class="find" disabled>Найти связь <span aria-hidden="true">→</span></button>
-        <button type="button" id="random-pair" class="quiet" disabled>Случайная пара ↗</button>
-      </div>
-      <div id="route-chain" class="route-chain" hidden></div>
+      <div id="route-span" hidden></div>
+      <div id="route-chain" class="personal-reel" hidden></div>
       <p class="nav-status" id="nav-status" role="status">Загрузка графа…</p>
       <noscript><p>Для интерактивного поиска требуется JavaScript.</p></noscript>
       <div id="route-output" class="route-output" hidden>
@@ -190,7 +195,6 @@
       <a class="finale-action" href="https://www.oscars.org/99th-oscars-and-academy-key-dates" target="_blank" rel="noopener noreferrer"><span>К календарю «Оскара»<small>Официальный сайт Академии</small></span><span class="finale-arrow" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 24 24 8M9 8h15v15" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter"/></svg></span></a>
     </div>
     <div class="finale-visual">
-      <div class="finale-date"><time datetime="2027-01-21"><span>21 января 2027</span></time></div>
       <div class="finale-cast" aria-label="Джек Николсон, Кейт Бланшетт, Сирша Ронан и символическое место для новых номинантов">
         <figure><img src="media/catalog/editorial/nicholson.webp" width="220" height="270" loading="lazy" data-portrait="nicholson" alt="Джек Николсон"></figure>
         <figure><img src="media/catalog/editorial/blanchett.webp" width="220" height="270" loading="lazy" data-portrait="blanchett" alt="Кейт Бланшетт"></figure>
@@ -198,6 +202,7 @@
         <div class="finale-next" aria-hidden="true"><span>?</span></div>
       </div>
       <div class="finale-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="finale-date"><time datetime="2027-01-21">21 января<br>2027</time></div>
     </div>
   </div>
 </section>

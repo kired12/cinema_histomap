@@ -152,6 +152,7 @@ function updateReach(mode) {
 $("reach-mode").addEventListener("click", e=>{const b=e.target.closest("[data-mode]");if(b)updateReach(b.dataset.mode);});
 updateReach("free");
 
+let personalObserver;
 let graph, challenges = [], start, target, mode = "free", editing = "start", generation = 0, animationTimer = null, pending = null, searches = 0;
 const params = new URLSearchParams(location.search);
 function closeSearch(){const d=$("search-stage");if(d.open)d.close();document.documentElement.classList.remove("search-open");}
@@ -161,6 +162,12 @@ let namesIndex = {};
 const displayName = i=>namesIndex[graph.actors[i].id]?.name || actorLabels[graph.actors[i].id] || graph.actors[i].name;
 const initials = name=>name.trim().split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase();
 const mediaURL = name=>window.__OSCARS_MEDIA__?.[name] || `media/catalog/editorial/${name}.webp`;
+function actorSources(i){
+  const id=graph.actors[i].id, editorial=portraits[id], item=ActorMedia.index(id);
+  return [...new Set([editorial&&colorURL(editorial),editorial&&mediaURL(editorial),item?.local,item?.url].filter(Boolean))];
+}
+function filmSources(f){const item=ActorMedia.film(f.id);return [item?.local,item?.url].filter(Boolean);}
+
 function tile(i) {
   const actor = graph.actors[i], name = displayName(i), box = el("div",undefined,"portrait-tile");
   box.append(el("span", initials(name), "initials"));
@@ -176,15 +183,18 @@ function tile(i) {
 function pickButton(i, side) {
   const b = el("button",undefined,"pick-button"); b.type="button";
   b.setAttribute("aria-label",`Изменить ${side === "start" ? "первого" : "второго"} актёра: ${displayName(i)}`);
-  b.append(tile(i),el("span",displayName(i),"pick-name"),el("span","Изменить актёра","pick-label"));
+  const label=el("span",undefined,"pick-label");
+  label.innerHTML='<svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M3 20v-2a7 7 0 0 1 11-5.7M19 11v8m-4-4h8"/></svg><span>Изменить актёра</span>';
+  b.append(tile(i),el("span",displayName(i),"pick-name"),label);
   b.onclick=()=>openPicker(side); return b;
 }
 function renderPicks() { $("pick-start").replaceChildren(pickButton(start,"start")); $("pick-target").replaceChildren(pickButton(target,"target")); }
 function setStatus(text) { $("nav-status").textContent=text; }
 function invalidate() {
+  personalObserver?.disconnect();personalObserver=null;
   generation++; clearTimeout(animationTimer); pending=null; if(window.cancelCinema)window.cancelCinema();
   closeSearch(); $("route-output").hidden=true; $("route-result").hidden=true;
-  $("route-span").hidden=true; $("route-span").replaceChildren(); $("route-chain").hidden=true; $("route-chain").replaceChildren(); $("chooser").classList.remove("has-result","long-result"); $("swap").hidden=false;
+  $("route-span").hidden=true; $("route-span").replaceChildren(); $("route-chain").hidden=true; $("route-chain").replaceChildren(); $("chooser").classList.remove("has-result","long-result");
   $("route-result").replaceChildren(); setStatus("");
 }
 function setMode(next) { if(next===mode)return; mode=next; invalidate(); press("nav-mode","mode",mode); }
@@ -215,7 +225,6 @@ function renderOptions(query) {
 $("actor-search").addEventListener("input",e=>renderOptions(e.target.value));
 $("dialog-close").onclick=()=>$("actor-dialog").close();
 $("actor-dialog").addEventListener("click",e=>{if(e.target===$("actor-dialog")){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
-$("swap").onclick=()=>{if(!graph)return;[start,target]=[target,start];invalidate();renderPicks();};
 $("random-pair").onclick=()=>{
   if(!graph||!challenges.length)return;
   const usable=challenges.filter(c=>graph.byId.has(c.start)&&graph.byId.has(c.target)&&!(graph.byId.get(c.start)===start&&graph.byId.get(c.target)===target));
@@ -224,7 +233,7 @@ $("random-pair").onclick=()=>{
 };
 function svg(tag, attrs={}, text) { const n=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n; }
 // Show an actual local subgraph surrounding the shortest path, not fake BFS counters.
-function renderSearchGraph(route, from, to) { return cinematicRoute($("search-graph"),route,from,to,graph,displayName,initials,portraits,mediaURL,colorURL,searches); }
+function renderSearchGraph(route, from, to) { return cinematicRoute($("search-graph"),route,from,to,graph,displayName,initials,portraits,mediaURL,colorURL,searches,actorSources); }
 function castNode(i) {
   const box=el("div",undefined,"cast-portrait");box.append(tile(i));const a=el("a",displayName(i));a.href=`https://www.imdb.com/name/${graph.actors[i].id}/`;a.target="_blank";a.rel="noopener noreferrer";box.append(a);return box;
 }
@@ -243,23 +252,29 @@ function showResult(route, stamp) {
   if(stamp!==generation)return;
   clearTimeout(animationTimer);if(window.cancelCinema)window.cancelCinema();closeSearch();const output=$("route-result");output.hidden=false;output.replaceChildren();
   $("route-output").hidden=false;
-  if(route===null){const msg=el("div",undefined,"empty-result");msg.append(el("h3","Маршрут не найден"),el("p",mode==="temporal"?"В этой сети нет связи в выбранном направлении при хронологическом порядке фильмов. Попробуйте поменять актёров местами или разрешить любые годы.":"В этой исследуемой сети нет цепочки между выбранными людьми. Попробуйте другую пару."));output.append(msg);setStatus("Маршрут не найден.");setAddress();return;}
+  if(route===null){const msg=el("div",undefined,"empty-result");msg.append(el("h3","Маршрут не найден"),el("p",mode==="temporal"?"В этой сети нет связи в выбранном направлении при хронологическом порядке фильмов. Попробуйте выбрать актёров в обратном порядке или разрешить любые годы.":"В этой исследуемой сети нет цепочки между выбранными людьми. Попробуйте другую пару."));output.append(msg);setStatus("Маршрут не найден.");setAddress();return;}
   if(!route.length){output.append(el("p","Выбран один и тот же актёр."));setStatus("");return;}
   const years=route.map(m=>graph.films[m.film].year), min=Math.min(...years),max=Math.max(...years);
   const chain=$("route-chain");chain.replaceChildren();
+  const side=el("aside",undefined,"reel-nav"), ruler=el("nav",undefined,"release-ruler personal-ruler"), frames=el("div",undefined,"reel-frames");
+  ruler.setAttribute("aria-label","Годы фильмов в порядке маршрута");side.append(ruler);
   route.forEach((move,i)=>{
-    const item=el("div",undefined,"route-shot");
-    const film=routeFrame(move).querySelector(".reel-film");film.classList.add("chain-film");
-    item.append(film);
-    if(i<route.length-1){const person=castNode(move.to);person.classList.add("chain-person");item.append(person);}
-    chain.append(item);
+    const frame=routeFrame(move);frame.id=`personal-film-${i+1}`;
+    frame.prepend(castNode(move.from));frame.append(castNode(move.to));frames.append(frame);
+    const year=el("a",String(years[i]));year.href=`#${frame.id}`;year.title=`Фильм ${i+1}: ${graph.films[move.film].localTitle||graph.films[move.film].title}`;
+    year.style.setProperty("--at",`${route.length===1?0:i/(route.length-1)*100}%`);ruler.append(year);
   });
-  chain.hidden=false; $("route-span").hidden=false; $("swap").hidden=true;
+  ruler.style.setProperty("--ruler-steps",route.length);chain.append(side,frames);
+  if("IntersectionObserver" in window){
+    const active=new IntersectionObserver(records=>{for(const r of records){if(!r.isIntersecting)continue;for(const link of ruler.children){if(link.hash===`#${r.target.id}`)link.setAttribute("aria-current","step");else link.removeAttribute("aria-current");}}},{rootMargin:"-30% 0px -40% 0px"});
+    frames.querySelectorAll("article").forEach(frame=>active.observe(frame));personalObserver=active;
+  }
+  chain.hidden=false; $("route-span").hidden=false;
   $("chooser").classList.add("has-result");
   const span=$("route-span");span.replaceChildren(el("span",filmsText(route.length),"span-count"),el("strong",yearsText(max-min),"span-years"),el("span",min===max?String(min):`${min} — ${max}`,"span-range"));
   const share=el("button","Создать карточку ↗","share-trigger");share.type="button";share.onclick=()=>openShare(route);output.append(share);
   setStatus("");setAddress();
-  $("chooser").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+  $("route-span").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
 }
 let shareObjectURL;
 async function openShare(route){
@@ -269,8 +284,8 @@ async function openShare(route){
   if(shareObjectURL){URL.revokeObjectURL(shareObjectURL);shareObjectURL=null;}
   dialog.showModal();
   try{
-    const people=[start,...route.map(m=>m.to)].map(i=>({name:displayName(i)}));
-    const films=route.map(m=>{const f=graph.films[m.film];return {title:f.localTitle||f.title,year:f.year};});
+    const people=[start,...route.map(m=>m.to)].map(i=>({name:displayName(i),sources:actorSources(i)}));
+    const films=route.map(m=>{const f=graph.films[m.film];return {title:f.localTitle||f.title,year:f.year,sources:filmSources(f)};});
     const blob=await CinemaCard.make({people,films,mode,href});
     if(stamp!==generation||!dialog.open)return;
     shareObjectURL=URL.createObjectURL(blob);preview.src=shareObjectURL;preview.hidden=false;download.href=shareObjectURL;download.hidden=false;note.textContent="";
