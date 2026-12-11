@@ -1,44 +1,48 @@
-# CINEMA HISTOMAP
+# Связаны кино
 
-## О проекте
+Интерактивный лонгрид о том, как четыре фильма соединяют Джоан Кроуфорд и Энн Хэтэуэй через 97 лет. Исследование охватывает 98 церемоний «Оскара», 997 участников актёрского круга, в том числе 323 лауреата, и 10 177 фильмов-связей. Навигатор строит кратчайшие маршруты в двух режимах. Банк содержит 25 контрольных заданий.
 
-Интерактивная карта актёрских карьер в кино за 1929–2026 годы. Проект исследует, как менялись поколения актёров, где их карьеры пересекались и кто связывал разные эпохи через совместные фильмы. В основе — данные IMDb об основных экранных кредитах.
+## Локальный просмотр
 
-## Карта
+Из каталога проекта запустите `python3 tools/preview.py` и откройте [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Предпросмотр слушает локальный адрес и отдаёт только файлы, необходимые страницам. Для навигатора нужны `graph.json` и `challenges.json` из `research/oscars-output/`.
 
-Откройте [index.html](index.html) в браузере. В файле уже есть данные и код. Страница работает офлайн.
+- `pages/about.html` — сведения о проекте и атрибуция изображений.
+- `data/` — публичный паспорт данных, проверка источников и скрипты подготовки.
+- `css/` и `js/` — стили, навигатор, анимация и экспорт PNG.
+- `media/` — локальные шрифты, изображения, каталоги и загрузчики.
+- `research/` — методика, расчёт, локальные выгрузки и тесты.
 
-Прокрутка меняет исследовательский сюжет рядом с картой. Выбор ленты или поиск по имени открывает исходный AII и число допустимых релизов за год. В сравнении двух актёров можно увидеть общий интервал, число общих лет с релизами и подтверждённые совместные фильмы. Через меню сюжетов можно перейти к нужному наблюдению или оставить только карту.
+## Воспроизведение
 
-Цвет обозначает десятилетие дебюта. По умолчанию показана сглаженная доля AII, с отдельным распределением ширины между поколениями и между актёрами внутри поколения. Переключатель «Годовая доля AII» показывает точные годовые доли. [Как построены потоки и подготовлены данные](research/info.md#интерактивная-карта).
+Для пересчёта текущей статистики A/B, графа и заданий из локального `screen.json.gz` запустите `python3 research/oscars.py`. Для сборки от источников используются пять архивов IMDb от 9 декабря 2026 года, зафиксированная версия Oscar DB и журнал ручного сопоставления. [Команды сборки от источников, вариант C и обновление номинантов](data/info.md#воспроизведение)
 
-Для обновления встроенного снимка из уже рассчитанных исследовательских CSV запустите из корня:
+```bash
+python3 research/oscars.py --test
+node --test research/check_oscars_game.cjs
+```
 
-~~~bash
-python3 research/update_histomap_data.py
-~~~
+[Методика](research/info.md) · [Результаты](research/insights.md)
 
-## Исследование
+## Имена, портреты и постеры
 
-Для 91 актёра изучены смена поколений, совпадения карьер и связи по совместным фильмам. [Результаты исследования](research/insights.md) · [Методология и воспроизведение](research/info.md)
+Для загрузчиков нужен Python с пакетом Requests (`python3 -m pip install requests`).
 
-## Референсы
+```bash
+python3 media/prepare_actor_media.py --films --download
+```
 
-**[The Histomap](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~200375~3001080:The-Histomap-) · Джон Б. Спаркс, 1931.**
+Загрузчик сопоставляет IMDb ID с Wikidata. Русские метки и ссылки сохраняются в `media/catalog/names.json` рядом с оригинальным именем. Статус `wikidata_ru` обозначает совпадение по источнику, `manual_verified` — редакционную сверку, `review_conflict` — расхождение вариантов, `no_russian_source` и `no_unique_match` — незакрытые случаи. Отсутствие результата оставляет ранее внесённое написание. Каталоги `actors.json` и `films.json` связывают миниатюры, источники и лицензии с теми же идентификаторами.
 
-![Фрагмент карты The Histomap с цветными потоками на вертикальной шкале времени](./images/histomap-1931.jpg)
+Постеры проверяются сначала по четырём фильмам лонгрида, затем по решениям 25 заданий и частоте участия в кратчайших хронологических маршрутах. По умолчанию проверяется до 200 фильмов, лимит задаётся через `--film-limit`. Повторный запуск продолжает обработку, `--retry-missing` заново проверяет пропуски. Для дополнительных источников TMDB используйте `--tmdb` с собственным `TMDB_READ_TOKEN` в окружении. Для обновления цветных редакционных портретов предусмотрен `python3 media/prepare_media.py`.
 
-**[Demograph](https://alexandrosm.github.io/Demograph/).** Пример интерактивного выделения потока и навигации по длинной шкале
+Главная страница и навигатор берут афиши из `media/catalog/films.json`. Если для фильма указан готовый файл в `media/movies/`, браузер сначала открывает его. Для остальных фильмов используются прямые ссылки. Для проверки всех IMDb ID из игрового графа установите Pillow (`python3 -m pip install Pillow`) и запустите `python3 media/check_posters.py`. Ссылки сопоставлены по IMDb ID из Wikimedia Commons, общедоступной выгрузки метаданных TMDB и Cinemeta. [Выгрузка метаданных TMDB](https://huggingface.co/datasets/ada-datadruids/full_tmdb_movies_dataset) · [Cinemeta](https://github.com/Stremio/stremio-cinemeta)
 
-![Выделенный регион и цветные потоки в Demograph](./images/demograph-focus.png)
+Отчёт `research/oscars-output/poster-audit.csv` содержит ссылку и результат проверки для каждого фильма. Проверка читает изображение в память и завершает работу с кодом 1 при пропусках или ошибках.
 
-## Источники данных
+## Публикация
 
-Паспорт данных, команды загрузки — в [отдельном файле](data/info.md)
+Для `oscars.kired.media` подготовьте отдельный document root вне репозитория. Базовый набор страниц — `index.html`, `pages/about.html`, `pages/data.html`, папки `css/` и `js/`, публичная методика по ссылкам со страницы данных, шрифты с OFL и разрешённые изображения из `media/`. Добавляйте только разрешённые записи медиакаталогов и соответствующие им файлы.
 
-- [IMDb Non-Commercial Datasets](https://data.imdb.com/non-commercial-datasets/)
-- [https://data.imdb.com/non-commercial-datasets/#namebasicstsvgz](https://data.imdb.com/non-commercial-datasets/#namebasicstsvgz)
-- [https://data.imdb.com/non-commercial-datasets/#titlebasicstsvgz](https://data.imdb.com/non-commercial-datasets/#titlebasicstsvgz)
-- [https://data.imdb.com/non-commercial-datasets/#titleprincipalstsvgz](https://data.imdb.com/non-commercial-datasets/#titleprincipalstsvgz)
-- [https://data.imdb.com/non-commercial-datasets/#titleratingstsvgz](https://data.imdb.com/non-commercial-datasets/#titleratingstsvgz)
-- [https://data.imdb.com/non-commercial-datasets/#titleakastsvgz](https://data.imdb.com/non-commercial-datasets/#titleakastsvgz)
+Исходники данных, рабочий CSV, SQLite, скрипты, кэши и служебные файлы остаются вне document root. `tools/preview.py` запускает локальный предпросмотр.
+
+В браузерном навигаторе клиент скачивает `research/oscars-output/graph.json` и `research/oscars-output/challenges.json`. Для публичного запуска навигатора требуется подтвердить право распространять оба файла. После этого разместите их по указанным относительным путям. Для фотографий и афиш проверяйте лицензию, территорию действия и атрибуцию каждого файла. Условия доступа к TMDB требуют отдельной проверки права на использование самих изображений. [IMDb](https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX) · [Академия](https://www.oscars.org/footer/legal) · [Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) · [TMDB](https://developer.themoviedb.org/docs/faq)

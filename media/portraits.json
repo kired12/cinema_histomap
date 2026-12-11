@@ -1,0 +1,44 @@
+{
+  "hathaway": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Anne_Hathaway_2014_%28cropped%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Anne_Hathaway_2014_%28cropped%29.jpg",
+    "author": "Mingle MediaTV",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "streep": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Meryl_Streep_interview_at_Festival_de_Cannes_2024_%28cropped_2%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Meryl_Streep_interview_at_Festival_de_Cannes_2024_%28cropped_2%29.jpg",
+    "author": "Kevin Payravi, Wikimedia Commons",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fiennes": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Ralph_Fiennes_2024.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ralph_Fiennes_2024.jpg",
+    "author": "Steve Disenhof",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "ronan": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/MKr349648_Saoirse_Ronan_%28The_Outrun%2C_Berlinale_2024%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:MKr349648_Saoirse_Ronan_%28The_Outrun%2C_Berlinale_2024%29.jpg",
+    "author": "Martin Kraft",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nicholson": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Jack_Nicholson_2002.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jack_Nicholson_2002.jpg",
+    "author": "Georges Biard",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "blanchett": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Cate_Blanchett-63298_%28cropped_2%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cate_Blanchett-63298_%28cropped_2%29.jpg",
+    "author": "Harald Krichel",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "farmiga": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Vera_Farmiga_at_the_2026_Tribeca_Festival_-106_%28cropped%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Vera_Farmiga_at_the_2026_Tribeca_Festival_-106_%28cropped%29.jpg",
+    "author": "Bryan Berlin",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}

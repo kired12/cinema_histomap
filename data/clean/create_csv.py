@@ -145,7 +145,7 @@ def main():
 
     try:
         with (
-            tempfile.TemporaryDirectory(prefix="histomap-csv-") as directory,
+            tempfile.TemporaryDirectory(prefix="oscars-csv-") as directory,
             tempfile.TemporaryDirectory(prefix=".build-", dir=output.parent) as stage,
             duckdb.connect() as db,
         ):

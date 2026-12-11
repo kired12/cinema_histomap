@@ -71,7 +71,7 @@ def inspect_archive(path, name, size, expected_rows=None, expected_hash=None):
 
 
 def request(name, method="GET", etag=None):
-    headers = {"Accept-Encoding": "identity", "User-Agent": "Cinema-Histomap/1.0"}
+    headers = {"Accept-Encoding": "identity", "User-Agent": "SvyazanyKino/1.0"}
     if etag:
         headers["If-Match"] = etag
     return urlopen(Request(BASE_URL + name, method=method, headers=headers), timeout=TIMEOUT)

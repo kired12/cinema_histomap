@@ -1,0 +1,77 @@
+{
+  "hathaway": {
+    "status": "found",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Anne_Hathaway_2014_%28cropped%29.jpg/330px-Anne_Hathaway_2014_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Anne_Hathaway_2014_(cropped).jpg",
+    "author": "Mingle MediaTV",
+    "license": "CC BY-SA 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+    "file": "Anne_Hathaway_2014_(cropped).jpg",
+    "local": "media/catalog/editorial/color/hathaway.jpg"
+  },
+  "streep": {
+    "status": "found",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Meryl_Streep_interview_at_Festival_de_Cannes_2024_%28cropped_2%29.jpg/330px-Meryl_Streep_interview_at_Festival_de_Cannes_2024_%28cropped_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Meryl_Streep_interview_at_Festival_de_Cannes_2024_(cropped_2).jpg",
+    "author": "Kevin Payravi",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "Meryl_Streep_interview_at_Festival_de_Cannes_2024_(cropped_2).jpg",
+    "restrictions": "personality",
+    "local": "media/catalog/editorial/color/streep.jpg"
+  },
+  "fiennes": {
+    "status": "found",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Ralph_Fiennes_2024.jpg/330px-Ralph_Fiennes_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Ralph_Fiennes_2024.jpg",
+    "author": "Steve Disenhof",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "Ralph_Fiennes_2024.jpg",
+    "local": "media/catalog/editorial/color/fiennes.jpg"
+  },
+  "ronan": {
+    "status": "found",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/MKr349648_Saoirse_Ronan_%28The_Outrun%2C_Berlinale_2024%29.jpg/330px-MKr349648_Saoirse_Ronan_%28The_Outrun%2C_Berlinale_2024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:MKr349648_Saoirse_Ronan_(The_Outrun,_Berlinale_2024).jpg",
+    "author": "Martin Kraft",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "MKr349648_Saoirse_Ronan_(The_Outrun,_Berlinale_2024).jpg",
+    "restrictions": "personality",
+    "local": "media/catalog/editorial/color/ronan.jpg"
+  },
+  "nicholson": {
+    "status": "found",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Jack_Nicholson_2002.jpg/330px-Jack_Nicholson_2002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Jack_Nicholson_2002.jpg",
+    "author": "Georges Biard",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "file": "Jack_Nicholson_2002.jpg",
+    "restrictions": "personality",
+    "local": "media/catalog/editorial/color/nicholson.jpg"
+  },
+  "blanchett": {
+    "status": "found",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Cate_Blanchett-63298_%28cropped_2%29.jpg/330px-Cate_Blanchett-63298_%28cropped_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Cate_Blanchett-63298_(cropped_2).jpg",
+    "author": "Harald Krichel",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "Cate_Blanchett-63298_(cropped_2).jpg",
+    "restrictions": "personality",
+    "local": "media/catalog/editorial/color/blanchett.jpg"
+  },
+  "farmiga": {
+    "status": "found",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Vera_Farmiga_at_the_2026_Tribeca_Festival_-106_%28cropped%29.jpg/330px-Vera_Farmiga_at_the_2026_Tribeca_Festival_-106_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Vera_Farmiga_at_the_2026_Tribeca_Festival_-106_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "Vera_Farmiga_at_the_2026_Tribeca_Festival_-106_(cropped).jpg",
+    "restrictions": "personality",
+    "local": "media/catalog/editorial/color/farmiga.jpg"
+  }
+}
